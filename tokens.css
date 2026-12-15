@@ -1,0 +1,48 @@
+/* HitSweep design tokens, Direction B "Checkpoint" (final, Dec 14, 2026).
+   Contrast (WCAG 2.x) noted per colour. Text pairs used on the site are all >= 4.5:1. See tokens.json for the full list.
+   Fonts: Manrope, Inter, Geist Mono, all SIL Open Font License 1.1. Load from Google Fonts or self-host (see README). */
+:root {
+  --hs-color-cobalt: #2B3FE0; /* Brand accent: buttons, links, check, icon tile. on paper 7.27:1, white on it 7.27:1 */
+  --hs-color-cobalt-tint: #EEF0FF; /* Accent tint: email block, pills. ink on it 16.31:1, cobalt on it 6.42:1 */
+  --hs-color-cobalt-tint-border: #D5DAFF; /* Border of tinted blocks (decorative). decorative / background */
+  --hs-color-cobalt-on-dark: #8C98FF; /* Accent on dark backgrounds (logo check/dot, links on dark). on dark-bg 7.08:1 */
+  --hs-color-paper: #FFFFFF; /* Page background. decorative / background */
+  --hs-color-mist: #F4F6F9; /* Surface: footer band, quiet panels. decorative / background */
+  --hs-color-rule: #E1E5EB; /* Dividers, card borders (decorative). decorative / background */
+  --hs-color-rule-strong: #C3CAD4; /* Endorsement rule, input borders (decorative). decorative / background */
+  --hs-color-ink: #111418; /* Primary text, logo ring and wordmark on light. on paper 18.47:1, on mist 17.06:1 */
+  --hs-color-slate: #5A6472; /* Secondary text, endorsement text. on paper 6.0:1, on mist 5.54:1 */
+  --hs-color-dark-bg: #111418; /* Dark background (logo on dark, future dark sections). decorative / background */
+  --hs-color-dark-text: #FFFFFF; /* Text and logo on dark. on dark-bg 18.47:1 */
+  --hs-color-placeholder-bg: #FFF8D6; /* Dev-only highlight for unresolved placeholders; remove at launch. ink on it 17.28:1 */
+  --hs-status-pass-text: #0B6B3A; --hs-status-pass-fill: #E3F3EA; /* Pass: 5.75:1 text on fill. Functional only */
+  --hs-status-fail-text: #A4201A; --hs-status-fail-fill: #FDE7E5; /* Fail: 6.34:1 text on fill. Functional only */
+  --hs-status-incomplete-text: #4B5563; --hs-status-incomplete-fill: #EEF1F4; /* Incomplete: 6.67:1 text on fill. Functional only */
+  --hs-font-heading: 'Manrope', 'Inter', system-ui, sans-serif;
+  --hs-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hs-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --hs-type-h1: 800 54px/58px var(--hs-font-heading); --hs-tracking-h1: -0.03em;
+  --hs-type-h2: 700 28px/34px var(--hs-font-heading); --hs-tracking-h2: -0.02em;
+  --hs-type-statement: 600 22px/32px var(--hs-font-heading); --hs-tracking-statement: 0;
+  --hs-type-lead: 400 20px/30px var(--hs-font-body); --hs-tracking-lead: 0;
+  --hs-type-body: 400 17px/27px var(--hs-font-body); --hs-tracking-body: 0;
+  --hs-type-small: 400 14px/20px var(--hs-font-body); --hs-tracking-small: 0;
+  --hs-type-label: 600 13px/16px var(--hs-font-body); --hs-tracking-label: 0;
+  --hs-type-mono: 500 13px/20px var(--hs-font-mono); --hs-tracking-mono: 0;
+  --hs-radius-sm: 8px;
+  --hs-radius-md: 12px;
+  --hs-radius-lg: 14px;
+  --hs-radius-pill: 999px;
+  --hs-page-padding: 72px;
+  --hs-content-max: 1136px;
+}
+@media (max-width: 699px) {
+  :root {
+    --hs-page-padding: 22px;
+    --hs-type-h1: 800 36px/39px var(--hs-font-heading);
+    --hs-type-h2: 700 24px/30px var(--hs-font-heading);
+    --hs-type-statement: 600 18px/26px var(--hs-font-heading);
+    --hs-type-lead: 400 17px/26px var(--hs-font-body);
+    --hs-type-body: 400 16px/26px var(--hs-font-body);
+  }
+}

@@ -37,6 +37,40 @@ footer{background:var(--hs-color-mist);border-top:1px solid var(--hs-color-rule-
 .tbd{font:500 12px/1 var(--hs-font-mono)}
 .logo{display:block;flex:none;width:143.1px;height:30px}
 .logo-sm{display:block;flex:none;width:95.4px;height:20px}
+/* Beta signup. Colours and type are the brand tokens. Copy is in signup.js. */
+.signup{padding-top:8px;padding-bottom:28px}
+.signup-inner{max-width:640px;margin:0 auto}
+.signup h2{font:var(--hs-type-h2);letter-spacing:var(--hs-tracking-h2);text-wrap:balance}
+.signup .intro{margin-top:12px;color:var(--hs-color-slate)}
+.signup .reqnote{margin-top:14px;color:var(--hs-color-slate);font:var(--hs-type-small)}
+.signup .form-card{margin-top:22px;background:var(--hs-color-paper);border:1px solid var(--hs-color-rule);border-radius:var(--hs-radius-md);box-shadow:0 1px 0 rgba(0,0,0,.02),0 12px 32px rgba(17,20,24,.08);padding:26px 26px 28px}
+.signup form{position:relative}
+.signup form:focus{outline:none}
+.signup .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}
+.signup .hp input{display:block;width:1px;height:1px;padding:0;margin:0;border:0}
+.signup .field{margin:0 0 18px}
+.signup .field > label{display:block;font:var(--hs-type-label);margin:0 0 6px}
+.signup .field input{display:block;width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--hs-color-rule-strong);border-radius:var(--hs-radius-sm);background:var(--hs-color-paper);color:var(--hs-color-ink);font:var(--hs-type-body)}
+.signup .field input[aria-invalid="true"]{border-color:var(--hs-status-fail-text)}
+.signup .help,.signup .own,.signup .fine{color:var(--hs-color-slate);font:var(--hs-type-small);margin-top:6px;overflow-wrap:break-word}
+.signup .own{margin-top:8px}
+.signup .errtxt{color:var(--hs-status-fail-text);font:var(--hs-type-small);margin:6px 0 0}
+.signup .check{display:flex;gap:12px;align-items:flex-start}
+.signup .check input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--hs-color-cobalt)}
+.signup .check label{font:var(--hs-type-body);cursor:pointer;overflow-wrap:break-word}
+.signup .consent-optional{margin-top:20px;padding-top:18px;border-top:1px solid var(--hs-color-rule)}
+.signup .fine{margin:10px 0 0 36px}
+.signup .ph{color:var(--hs-color-ink)}
+.signup a{color:var(--hs-color-cobalt);text-decoration:underline;text-underline-offset:2px}
+.signup .banner a{color:inherit}
+.signup .banner{border-radius:var(--hs-radius-sm);padding:14px 16px;font:var(--hs-type-body)}
+.signup .banner.err{background:var(--hs-status-fail-fill);color:var(--hs-status-fail-text);margin:16px 0 0}
+.signup .banner.ok{background:var(--hs-status-pass-fill);color:var(--hs-status-pass-text)}
+.signup button{appearance:none;display:block;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:var(--hs-radius-sm);background:var(--hs-color-cobalt);color:var(--hs-color-dark-text);font:600 17px/24px var(--hs-font-body);cursor:pointer}
+.signup button:disabled{cursor:default;opacity:.6}
+.signup a:focus-visible,.signup .field input:focus-visible,.signup .check input:focus-visible,.signup button:focus-visible{outline:2px solid var(--hs-color-cobalt);outline-offset:2px}
+.signup .field input:focus-visible{border-color:var(--hs-color-cobalt)}
+.signup .checks{margin-top:4px}
 @media (max-width:699px){
  .logo{width:124px;height:26px}
  header{padding-top:20px;padding-bottom:20px} header .pill{display:none} .mpill{display:block!important;margin-bottom:18px}
@@ -46,4 +80,7 @@ footer{background:var(--hs-color-mist);border-top:1px solid var(--hs-color-rule-
  footer{flex-direction:column;align-items:flex-start;gap:22px;padding-top:28px;padding-bottom:28px}
  .endorse{flex-direction:column;align-items:flex-start;gap:8px} .endorse .rule{display:none} .endorse .by{padding-left:26px}
  .links{gap:16px}
+ .signup{padding-top:4px;padding-bottom:8px}
+ .signup .form-card{padding:18px 16px 20px}
+ .signup .fine{margin-left:0}
 }

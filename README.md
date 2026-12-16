@@ -5,10 +5,13 @@ Built Dec 14, 2026 by Dev Danny from Designer Dina's final brand kit (Direction 
 
 **Status: ready for GitHub Pages. Not yet enabled and no DNS changes made.** See "Hosting on GitHub Pages" below for the post-merge steps.
 
+The beta signup form is a draft. Its copy is not approved, the terms and privacy links are `#`, and `SIGNUP_API_BASE_URL` in `signup.js` is a placeholder until `POST /v1/signups` is deployed. This repo publishes from `main` via GitHub Pages, so do not merge the form until Matt approves the copy, the policies are published, and the API is in production.
+
 ## Files
 | Path | What it is |
 |---|---|
-| index.html | The page. Copy is word for word from the reference (Mable's draft + Matt's headline). Both logos are the kit's outlined lockup SVG, inlined (`role="img"`, `aria-label="HitSweep"`), as in the reference |
+| index.html | The page. Copy is word for word from the reference (Mable's draft + Matt's headline). Both logos are the kit's outlined lockup SVG, inlined (`role="img"`, `aria-label="HitSweep"`), as in the reference. The signup section is filled by `signup.js` |
+| signup.js | Beta signup form. All form strings are in `SIGNUP_COPY`. The API origin is `SIGNUP_API_BASE_URL` |
 | styles.css | Page styles from the reference, plus self-hosted `@font-face` rules |
 | tokens.css | Brand tokens, unchanged copy of `tokens/tokens.css` |
 | fonts/manrope-latin-wght.woff2 | Manrope variable (headings, logo is outlined so it doesn't need it) |
@@ -34,10 +37,11 @@ Fonts are Latin-subset WOFF2 from Fontsource (@fontsource-variable/manrope 5.3.2
 1. **Copy claims Mable still has to confirm** (used verbatim): "blocked" conversions, the "private link" for 30 days, "only to the people who requested the scan", and "Launching early 2027".
 2. **Camel-case "HitSweep" and the trademark check.**
 3. HitSweep's own privacy policy and terms before customers start running scans (Feb 8).
-4. No waitlist form, on purpose.
+4. Beta signup form, draft only. Strings and the API host are at the top of `signup.js`. Terms and privacy `href`s are `#` until those pages exist. The mailing address is `[TBD]`. `terms_version` and `consent_wording_version` are `draft-unapproved`.
 
 ## Accessibility and performance
 - Semantic `header`, `main`, `section`, `footer`, one `h1` and a `ul` for the points. Decorative SVG icons and the sample scan card are `aria-hidden`.
+- The signup form labels every control. Errors sit on the field. The terms checkbox is required and the marketing checkbox starts unticked and is not required. The honeypot is off-screen, out of the tab order, and hidden from screen readers.
 - Every text pair meets WCAG AA (lowest 5.54:1, per tokens).
 - No layout shift: the logos have fixed sizes, and the two main fonts are preloaded with `font-display: swap`. Measured CLS was 0 at 1280 and 390 in headless Chrome. No horizontal overflow at 390.
 

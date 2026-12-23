@@ -1,4 +1,6 @@
 # HitSweep coming-soon page (static)
+> **Branch `staging/phase1-waitlist-site` (draft PR, not for `main` yet).** Phase 1 waitlist staging preview: Dina's Dec 18 Option B landing page with Mable's Phase 1 waitlist form in the hero card, the marketing-only Pass/Fail sample report inline (`sample-report/`), Dina's cookie banner with Mable's approved text and basic consent mode (`assets/consent.js`), and draft `/privacy/` and `/terms/` pages. `main` publishes to hitsweep.io through GitHub Pages, so this branch stays a draft until Matt approves. The waitlist form posts to `https://api.hitsweep.io/v1/signups` only when served from `hitsweep.io` or `www.hitsweep.io`; on any other host a valid submit shows the success message and sends nothing. The GA4 measurement ID in `assets/consent.js` is still the placeholder `G-XXXXXXXXXX`, so no GA4 script loads even after Accept.
+
 
 Built Dec 14, 2026 by Dev Danny from Designer Dina's final brand kit (Direction B "Checkpoint"):
 `/workspace/shared/tag-qa-sprint0/brand/final/`. It matches `reference/coming-soon-b-final` (1280 and 390) with the render-only caption strip left out.

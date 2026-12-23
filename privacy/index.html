@@ -98,7 +98,7 @@
 </li>
 <li><strong>No other cookies.</strong> Apart from the GA4 cookies you choose to allow, the site does not set cookies. Neither <code>api.hitsweep.io</code> nor the shared HTML report pages (<code>/v1/reports/{token}</code>) set any cookies.
 </li>
-<li><strong>Google settings.</strong> <mark class="confirm">[CONFIRM: how long does GA4 keep event data (the property retention setting, which Google offers in set options up to 14 months)? Are Google signals and other advertising features turned off in the GA4 property? Are data sharing settings with Google products turned off?]</mark>
+<li><strong>Google settings.</strong> Our HitSweep GA4 property keeps event data and user data for 14 months (with reset on new user activity turned on). Google signals, user-provided data collection, and advertising features are turned off in the property and in our site configuration (<code>allow_google_signals: false</code>, <code>allow_ad_personalization_signals: false</code>, and all advertising consent settings denied). All four Google Analytics account data sharing settings (Google products and services, Modeling contributions and business insights, Technical support, and Recommendations for your business) are turned off.
 </li>
 </ul>
 <h2>4. Why we use your information</h2>
@@ -177,7 +177,7 @@
 <tr><td>Addresses that hard bounce or complain</td><td>Added to a suppression list so we stop sending to them. We keep one list, and AWS keeps its own account level suppression list. Entries have <strong>no expiry</strong>.</td></tr>
 <tr><td>Bounce and complaint event records</td><td><mark class="confirm">[CONFIRM: how long does our application keep delivery events apart from suppression list entries?]</mark></td></tr>
 <tr><td>Application logs</td><td><mark class="confirm">[CONFIRM: retention period for masked application logs]</mark></td></tr>
-<tr><td>Website analytics data in GA4 (only if you accept)</td><td><mark class="confirm">[CONFIRM: GA4 retention setting, see section 3.4]</mark></td></tr>
+<tr><td>Website analytics data in GA4 (only if you accept)</td><td>14 months for event data and user data (reset on new user activity is on), see section 3.4.</td></tr>
 <tr><td>Your cookie choice</td><td>Saved in your browser until you clear your site data. We do not keep a copy.</td></tr>
 <tr><td>Platform logs at AWS and GitHub</td><td>Kept by those companies under their own policies.</td></tr>
 <tr><td>Emails you send us</td><td><mark class="confirm">[CONFIRM: retention period]</mark></td></tr>

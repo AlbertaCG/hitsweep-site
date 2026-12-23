@@ -21,6 +21,13 @@
   var KEY = "hs_analytics_consent"; /* "granted" or "denied" */
   var GA4_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* [CONFIRM: GA4 measurement ID for hitsweep.io] */
   var GA4_CONFIGURED = /^G-[A-Z0-9]+$/.test(GA4_MEASUREMENT_ID) && GA4_MEASUREMENT_ID !== "G-XXXXXXXXXX";
+  /* Same live-host list as waitlist.js: local, screenshot and branch previews never load GA4. */
+  var LIVE_HOSTS = ["hitsweep.io", "www.hitsweep.io"];
+  var LIVE_HOST = LIVE_HOSTS.indexOf(location.hostname) !== -1;
+  /* The landing page embeds /sample-report/ in an iframe; the framed copy never shows its own banner. */
+  var FRAMED = false;
+  try { FRAMED = window.self !== window.top; } catch (e) { FRAMED = true; }
+  var DISABLE_KEY = "ga-disable-" + GA4_MEASUREMENT_ID;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -35,8 +42,9 @@
 
   var loaded = false;
   function loadGA() {
-    if (loaded || !GA4_CONFIGURED) return;
+    if (loaded || !GA4_CONFIGURED || !LIVE_HOST || FRAMED) return;
     loaded = true;
+    window[DISABLE_KEY] = false;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
@@ -52,8 +60,11 @@
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   if (get() === "granted") {
+    window[DISABLE_KEY] = false;
     gtag("consent", "update", { analytics_storage: "granted" });
     loadGA();
+  } else if (get() === "denied") {
+    window[DISABLE_KEY] = true;
   }
 
   function init() {
@@ -74,16 +85,19 @@
     /* Mable's note: the Privacy Policy and Terms pages should not be covered by the
        banner while a visitor reads them. There it opens only from "Cookie settings". */
     var legalPage = /^\/(privacy|terms)\/?/.test(location.pathname);
-    if (saved === "granted" || saved === "denied" || legalPage) hide();
+    if (FRAMED || saved === "granted" || saved === "denied" || legalPage) hide();
     else show(false); /* first visit: show, do not move focus */
 
     function choose(granted) {
       if (granted) {
         set("granted");
+        window[DISABLE_KEY] = false;
         gtag("consent", "update", { analytics_storage: "granted" });
         loadGA();
       } else {
         set("denied");
+        /* Hard off: also stops cookieless pings from GA4 already loaded earlier in this visit. */
+        window[DISABLE_KEY] = true;
         if (loaded) gtag("consent", "update", { analytics_storage: "denied" });
       }
       hide();

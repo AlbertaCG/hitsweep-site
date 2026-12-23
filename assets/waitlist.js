@@ -150,6 +150,18 @@
     return p;
   }
 
+  /* GA4 waitlist conversion. The signups table stays the source of truth (201 is also
+     returned for duplicates and honeypot hits), so this only measures consented submits. */
+  function trackLead() {
+    try {
+      if (localStorage.getItem("hs_analytics_consent") !== "granted") return;
+    } catch (e) { return; }
+    var hp = document.getElementById("wl-website-url-confirm");
+    if (hp && hp.value !== "") return;
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", "generate_lead", { form_type: "waitlist" });
+  }
+
   function isLiveHost() {
     return LIVE_HOSTS.indexOf(location.hostname) !== -1;
   }
@@ -193,7 +205,7 @@
     send().then(function (res) {
       done();
       if (res.preview) { showSuccess(); return; }
-      if (res.status === 201 && res.body && res.body.status === "received") { showSuccess(); return; }
+      if (res.status === 201 && res.body && res.body.status === "received") { trackLead(); showSuccess(); return; }
       if (res.status === 429) { showBanner(MSG.rate); return; }
       showBanner(MSG.submit);
     }, function () {

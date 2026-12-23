@@ -219,6 +219,9 @@ footer .links .cc-settings{background:none;border:0;padding:0;font:500 14px/20px
  .cc-text{font-size:14px;line-height:20px}
  .cc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .cc .btn.cc-btn{height:48px;min-width:0;width:100%}
+ /* Footer links: taller tap targets on mobile (padding grows the hit area, negative
+    margin keeps the visual spacing and the footer's rhythm unchanged) */
+ footer .links a,footer .links .cc-settings{padding:12px 0;margin:-12px 0}
  .legal{padding-top:32px;padding-bottom:48px}
  .legal-top{padding-top:18px;padding-bottom:18px}
 }

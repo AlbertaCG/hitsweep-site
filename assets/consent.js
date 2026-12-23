@@ -14,13 +14,13 @@
    GA4 MEASUREMENT ID: placeholder. No hitsweep.io GA4 property / measurement ID has
    been provisioned yet. While GA4_MEASUREMENT_ID is the placeholder, Accept stores
    the choice but loads nothing, so the site makes no third-party requests.
-   Replace "G-XXXXXXXXXX" with the real ID (format G-XXXXXXX) before launch. */
+   Replace "G-CC66Q5P3QC" with the real ID (format G-XXXXXXX) before launch. */
 (function () {
   "use strict";
 
   var KEY = "hs_analytics_consent"; /* "granted" or "denied" */
-  var GA4_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* [CONFIRM: GA4 measurement ID for hitsweep.io] */
-  var GA4_CONFIGURED = /^G-[A-Z0-9]+$/.test(GA4_MEASUREMENT_ID) && GA4_MEASUREMENT_ID !== "G-XXXXXXXXXX";
+  var GA4_MEASUREMENT_ID = "G-CC66Q5P3QC"; /* [CONFIRM: GA4 measurement ID for hitsweep.io] */
+  var GA4_CONFIGURED = /^G-[A-Z0-9]+$/.test(GA4_MEASUREMENT_ID) && GA4_MEASUREMENT_ID !== "G-CC66Q5P3QC";
   /* Same live-host list as waitlist.js: local, screenshot and branch previews never load GA4. */
   var LIVE_HOSTS = ["hitsweep.io", "www.hitsweep.io"];
   var LIVE_HOST = LIVE_HOSTS.indexOf(location.hostname) !== -1;
